@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanda Agung Barbershop - Potong Rambut Rapi di Mijen Semarang</title>
+  <meta name="description" content="Barbershop nyaman di Polaman Mijen Semarang. Pengalaman 3+ tahun. Harga terjangkau mulai Rp10.000." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#C9922A',
+            'gold-light': '#E8B84B',
+            'dark-900': '#0A0A0A',
+            'dark-800': '#111111',
+            'dark-700': '#1A1A1A',
+            'dark-600': '#222222',
+            'dark-500': '#2E2E2E',
+          },
+          fontFamily: {
+            display: ['Bebas Neue', 'cursive'],
+            body: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: #0A0A0A; color: #E5E5E5; }
+
+    /* Gold gradient text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #C9922A 0%, #E8B84B 50%, #C9922A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Noise texture overlay */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Navbar */
+    #navbar {
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,10,0.97) !important;
+      box-shadow: 0 2px 30px rgba(201,146,42,0.15);
+    }
+
+    /* Hero */
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.55) 60%, rgba(201,146,42,0.08) 100%),
+        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1400&q=80&fit=crop') center/cover no-repeat;
+      min-height: 100svh;
+    }
+
+    .hero-line {
+      display: inline-block;
+      overflow: hidden;
+    }
+
+    /* Gold accent line */
+    .accent-bar {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #C9922A, #E8B84B);
+      border-radius: 2px;
+    }
+
+    /* Card hover */
+    .service-card {
+      border: 1px solid rgba(201,146,42,0.15);
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      background: linear-gradient(145deg, #1A1A1A, #111111);
+    }
+    .service-card:hover {
+      border-color: #C9922A;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(201,146,42,0.15);
+    }
+
+    /* Barber card */
+    .barber-card {
+      transition: all 0.35s ease;
+    }
+    .barber-card:hover .barber-img {
+      transform: scale(1.05);
+    }
+    .barber-img {
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* Gallery hover */
+    .gallery-item {
+      transition: all 0.35s ease;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .gallery-item img {
+      transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(201,146,42,0.25), transparent);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    /* Testimonial card */
+    .testi-card {
+      border: 1px solid rgba(201,146,42,0.12);
+      transition: all 0.3s ease;
+    }
+    .testi-card:hover {
+      border-color: rgba(201,146,42,0.4);
+      box-shadow: 0 8px 30px rgba(201,146,42,0.08);
+    }
+
+    /* Floating WA */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      z-index: 9999;
+      animation: pulse-wa 2.5s infinite;
+    }
+    @keyframes pulse-wa {
+      0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+      50%      { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    }
+
+    /* CTA section */
+    .cta-bg {
+      background: linear-gradient(135deg, #111 0%, #1a1209 50%, #111 100%);
+      border-top: 1px solid rgba(201,146,42,0.2);
+      border-bottom: 1px solid rgba(201,146,42,0.2);
+    }
+
+    /* Btn hover */
+    .btn-gold {
+      background: linear-gradient(135deg, #C9922A, #E8B84B);
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,146,42,0.4);
+      filter: brightness(1.1);
+    }
+    .btn-outline-gold {
+      border: 1.5px solid #C9922A;
+      color: #C9922A;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-gold:hover {
+      background: #C9922A;
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,146,42,0.3);
+    }
+
+    /* Section fade-in */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile nav */
+    #mobile-menu { transition: all 0.3s ease; }
+
+    /* Stars */
+    .star { color: #E8B84B; }
+
+    /* Scissors icon divider */
+    .divider-scissors {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 auto;
+      width: fit-content;
+    }
+    .divider-scissors::before,
+    .divider-scissors::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C9922A);
+    }
+    .divider-scissors::after {
+      background: linear-gradient(90deg, #C9922A, transparent);
+    }
+
+    /* Map */
+    .map-frame {
+      border: 1px solid rgba(201,146,42,0.25);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .hero-title { font-size: clamp(2.8rem, 10vw, 5rem); }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ─── NAVBAR ─────────────────────────────────────────────── -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-400 py-4 px-5 md:px-10">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#C9922A,#E8B84B)">
+        <svg class="w-5 h-5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M21 3L3 10.5V12l6 2 2 6h1.5L21 3z"/></svg>
+      </div>
+      <span class="font-display text-xl tracking-widest text-white leading-none">NANDA AGUNG<br><span class="text-xs font-body font-light tracking-[0.3em] text-gold opacity-90">BARBERSHOP</span></span>
+    </a>
+
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-400">
+      <li><a href="#about" class="hover:text-gold-light transition-colors duration-200">Tentang</a></li>
+      <li><a href="#layanan" class="hover:text-gold-light transition-colors duration-200">Layanan</a></li>
+      <li><a href="#barber" class="hover:text-gold-light transition-colors duration-200">Barber</a></li>
+      <li><a href="#gallery" class="hover:text-gold-light transition-colors duration-200">Galeri</a></li>
+      <li><a href="#lokasi" class="hover:text-gold-light transition-colors duration-200">Lokasi</a></li>
+      <li>
+        <a href="https://wa.me/6285878734412" target="_blank"
+           class="btn-gold px-5 py-2 rounded-full text-black font-semibold text-sm">
+          Chat WA
+        </a>
+      </li>
+    </ul>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden text-gold" aria-label="Menu">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-t border-dark-500 mt-3 rounded-2xl overflow-hidden mx-2">
+    <ul class="flex flex-col text-sm font-medium text-gray-300 py-3">
+      <li><a href="#about" class="block px-6 py-3 hover:text-gold hover:bg-dark-700 transition-colors">Tentang</a></li>
+      <li><a href="#layanan" class="block px-6 py-3 hover:text-gold hover:bg-dark-700 transition-colors">Layanan</a></li>
+      <li><a href="#barber" class="block px-6 py-3 hover:text-gold hover:bg-dark-700 transition-colors">Barber</a></li>
+      <li><a href="#gallery" class="block px-6 py-3 hover:text-gold hover:bg-dark-700 transition-colors">Galeri</a></li>
+      <li><a href="#lokasi" class="block px-6 py-3 hover:text-gold hover:bg-dark-700 transition-colors">Lokasi</a></li>
+      <li class="px-6 py-3">
+        <a href="https://wa.me/6285878734412" target="_blank"
+           class="btn-gold block text-center py-2.5 rounded-full text-black font-semibold">
+          Chat WhatsApp
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── HERO ───────────────────────────────────────────────── -->
+<section id="hero" class="hero-bg relative flex items-center justify-center text-center px-5">
+  <!-- Gradient overlays -->
+  <div class="absolute inset-0 bg-gradient-to-b from-dark-900/60 via-transparent to-dark-900 pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-dark-900 to-transparent pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto pt-28 pb-24 md:pt-36 md:pb-32">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dark-700/80 border border-gold/30 text-xs text-gold-light mb-6 backdrop-blur-sm">
+      <span class="w-1.5 h-1.5 rounded-full bg-gold-light animate-pulse"></span>
+      Buka Hari Ini • 08.00 – 17.00 WIB
+    </div>
+
+    <!-- Headline -->
+    <h1 class="font-display hero-title leading-none mb-5 tracking-wide"
+        style="font-size: clamp(3rem, 9vw, 6rem); color:#fff;">
+      POTONG RAMBUT<br>
+      <span class="text-gold-gradient">RAPI & KEREN</span><br>
+      DI NANDA AGUNG
+    </h1>
+
+    <!-- Sub -->
+    <p class="text-gray-300 text-base md:text-lg max-w-xl mx-auto leading-relaxed mb-10 font-light">
+      Barbershop nyaman di <span class="text-gold-light font-medium">Polaman Mijen Semarang</span>.<br>
+      Pengalaman 3+ tahun. Harga terjangkau, hasil memuaskan.
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="https://wa.me/6285878734412?text=Halo%2C%20saya%20mau%20booking%20potong%20rambut" target="_blank"
+         class="btn-gold flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-black font-semibold text-base">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Chat WhatsApp
+      </a>
+      <a href="#gallery"
+         class="btn-outline-gold flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-semibold text-base">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        Lihat Hasil
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="flex justify-center gap-10 mt-14 pt-10 border-t border-white/10">
+      <div class="text-center">
+        <div class="font-display text-3xl text-gold-gradient">3+</div>
+        <div class="text-gray-400 text-xs mt-1">Tahun Pengalaman</div>
+      </div>
+      <div class="w-px bg-white/10"></div>
+      <div class="text-center">
+        <div class="font-display text-3xl text-gold-gradient">500+</div>
+        <div class="text-gray-400 text-xs mt-1">Pelanggan Puas</div>
+      </div>
+      <div class="w-px bg-white/10"></div>
+      <div class="text-center">
+        <div class="font-display text-3xl text-gold-gradient">2</div>
+        <div class="text-gray-400 text-xs mt-1">Barber Ahli</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ───────────────────────────────────────────────── -->
+<section id="about" class="bg-dark-900 py-24 px-5">
+  <div class="max-w-5xl mx-auto fade-up">
+    <div class="flex flex-col md:flex-row gap-12 items-center">
+      <!-- Image -->
+      <div class="relative w-full md:w-2/5 flex-shrink-0">
+        <div class="rounded-2xl overflow-hidden aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80&fit=crop"
+               alt="Interior Nanda Agung Barbershop"
+               class="w-full h-full object-cover" />
+        </div>
+        <!-- Gold frame accent -->
+        <div class="absolute -bottom-4 -right-4 w-32 h-32 border-2 border-gold/40 rounded-2xl pointer-events-none"></div>
+        <div class="absolute -top-4 -left-4 w-20 h-20 border border-gold/20 rounded-xl pointer-events-none"></div>
+        <!-- Badge overlay -->
+        <div class="absolute top-5 left-5 bg-dark-800/90 backdrop-blur-sm rounded-xl px-4 py-3 border border-gold/30">
+          <div class="font-display text-2xl text-gold-gradient">3+</div>
+          <div class="text-gray-400 text-xs">Tahun Berpengalaman</div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="w-full md:w-3/5">
+        <div class="divider-scissors mb-5">
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3z"/>
+          </svg>
+        </div>
+        <p class="text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-3">Tentang Kami</p>
+        <h2 class="font-display text-4xl md:text-5xl text-white leading-tight mb-5">
+          BUKAN SEKADAR<br><span class="text-gold-gradient">CUKURAN BIASA</span>
+        </h2>
+        <p class="text-gray-400 leading-relaxed mb-5">
+          <strong class="text-white">Nanda Agung Barbershop</strong> hadir sejak lebih dari 3 tahun lalu untuk melayani para pria Mijen dan sekitarnya. Kami percaya penampilan yang rapi bukan kemewahan — itu adalah standar.
+        </p>
+        <p class="text-gray-400 leading-relaxed mb-8">
+          Dengan dua barber berpengalaman, suasana santai namun profesional, dan harga yang bersahabat, setiap kunjungan ke Nanda Agung adalah investasi kepercayaan diri terbaik Anda.
+        </p>
+
+        <!-- USPs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">Harga Terjangkau</div>
+              <div class="text-gray-500 text-xs">Mulai Rp10.000 saja</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">Barber Berpengalaman</div>
+              <div class="text-gray-500 text-xs">3+ tahun profesional</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">Suasana Nyaman</div>
+              <div class="text-gray-500 text-xs">AC, WiFi, santai</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gold/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            </div>
+            <div>
+              <div class="text-white text-sm font-semibold">Hasil Memuaskan</div>
+              <div class="text-gray-500 text-xs">Pelanggan setia 500+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LAYANAN & HARGA ─────────────────────────────────────── -->
+<section id="layanan" class="bg-dark-800 py-24 px-5 relative overflow-hidden">
+  <!-- bg decor -->
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,146,42,0.06), transparent);"></div>
+
+  <div class="max-w-4xl mx-auto text-center fade-up">
+    <p class="text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-3">Harga Transparan</p>
+    <h2 class="font-display text-4xl md:text-5xl text-white mb-3">LAYANAN & HARGA</h2>
+    <p class="text-gray-400 max-w-md mx-auto text-sm mb-14">Kami percaya pada harga yang jujur. Tidak ada biaya tersembunyi.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Card 1 -->
+      <div class="service-card rounded-2xl p-8 text-center group relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <div class="w-16 h-16 rounded-2xl bg-gold/10 border border-gold/20 flex items-center justify-center mx-auto mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+          <svg class="w-8 h-8 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3z"/>
+          </svg>
+        </div>
+        <div class="text-xs text-gold/70 font-semibold tracking-[0.2em] uppercase mb-2">Dewasa</div>
+        <h3 class="font-display text-3xl text-white mb-2">POTONG RAMBUT</h3>
+        <div class="font-display text-5xl text-gold-gradient mb-4">Rp15.000</div>
+        <p class="text-gray-400 text-sm mb-6">Model bebas sesuai request. Hasil rapi dan presisi.</p>
+        <ul class="text-left space-y-2 text-sm text-gray-400 mb-8">
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Model sesuai request</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Rapih & presisi</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Konsultasi model gratis</li>
+        </ul>
+        <a href="https://wa.me/6285878734412?text=Halo%2C%20saya%20mau%20potong%20rambut%20dewasa" target="_blank"
+           class="btn-gold block w-full py-3 rounded-full text-black font-semibold text-sm">
+          Book Sekarang
+        </a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card rounded-2xl p-8 text-center group relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <div class="w-16 h-16 rounded-2xl bg-gold/10 border border-gold/20 flex items-center justify-center mx-auto mb-6 group-hover:bg-gold/20 transition-colors duration-300">
+          <svg class="w-8 h-8 text-gold" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+          </svg>
+        </div>
+        <div class="text-xs text-gold/70 font-semibold tracking-[0.2em] uppercase mb-2">Anak-Anak</div>
+        <h3 class="font-display text-3xl text-white mb-2">POTONG RAMBUT</h3>
+        <div class="font-display text-5xl text-gold-gradient mb-4">Rp10.000</div>
+        <p class="text-gray-400 text-sm mb-6">Sabar & ramah anak. Si kecil tetap nyaman dan senang.</p>
+        <ul class="text-left space-y-2 text-sm text-gray-400 mb-8">
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Ramah anak, sabar</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Suasana menyenangkan</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Hasil rapi & bersih</li>
+        </ul>
+        <a href="https://wa.me/6285878734412?text=Halo%2C%20saya%20mau%20potong%20rambut%20anak" target="_blank"
+           class="btn-outline-gold block w-full py-3 rounded-full font-semibold text-sm">
+          Book Sekarang
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OUR BARBER ──────────────────────────────────────────── -->
+<section id="barber" class="bg-dark-900 py-24 px-5">
+  <div class="max-w-4xl mx-auto text-center fade-up">
+    <p class="text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-3">Tim Kami</p>
+    <h2 class="font-display text-4xl md:text-5xl text-white mb-3">OUR BARBER</h2>
+    <p class="text-gray-400 max-w-md mx-auto text-sm mb-14">Dua tangan ahli, satu misi: membuat Anda tampil terbaik.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+      <!-- Nanda -->
+      <div class="barber-card group">
+        <div class="relative overflow-hidden rounded-2xl mb-5 aspect-[3/4]">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80&fit=crop&crop=faces"
+               alt="Nanda - Barber"
+               class="barber-img w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="font-display text-2xl text-white">NANDA</div>
+            <div class="text-gold text-xs tracking-widest">HEAD BARBER</div>
+          </div>
+          <!-- Gold border on hover -->
+          <div class="absolute inset-0 border-2 border-gold/0 rounded-2xl group-hover:border-gold/50 transition-colors duration-300"></div>
+        </div>
+        <p class="text-gray-400 text-sm text-center leading-relaxed">Spesialis model modern & fade. Teliti dan penuh dedikasi di setiap potongan.</p>
+      </div>
+
+      <!-- Agung -->
+      <div class="barber-card group">
+        <div class="relative overflow-hidden rounded-2xl mb-5 aspect-[3/4]">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80&fit=crop&crop=faces"
+               alt="Agung - Barber"
+               class="barber-img w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="font-display text-2xl text-white">AGUNG</div>
+            <div class="text-gold text-xs tracking-widest">SENIOR BARBER</div>
+          </div>
+          <div class="absolute inset-0 border-2 border-gold/0 rounded-2xl group-hover:border-gold/50 transition-colors duration-300"></div>
+        </div>
+        <p class="text-gray-400 text-sm text-center leading-relaxed">Ahli model klasik dan reguler. Cepat, rapi, dan selalu konsisten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─────────────────────────────────────────────── -->
+<section id="gallery" class="bg-dark-800 py-24 px-5">
+  <div class="max-w-5xl mx-auto fade-up">
+    <div class="text-center mb-14">
+      <p class="text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-3">Hasil Nyata</p>
+      <h2 class="font-display text-4xl md:text-5xl text-white mb-3">GALERI HASIL POTONG</h2>
+      <p class="text-gray-400 max-w-md mx-auto text-sm">Setiap potongan adalah karya. Lihat sendiri kualitasnya.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+      <div class="gallery-item relative col-span-1 row-span-1 aspect-square">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400&q=80&fit=crop" alt="Hasil potong 1" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item relative col-span-1 aspect-square">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=80&fit=crop" alt="Hasil potong 2" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item relative row-span-2 rounded-2xl overflow-hidden" style="aspect-ratio:1/2">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80&fit=crop" alt="Hasil potong 3" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item relative col-span-1 aspect-square">
+        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&q=80&fit=crop" alt="Hasil potong 4" class="w-full h-full object-cover" />
+      </div>
+      <div class="gallery-item relative col-span-1 aspect-square">
+        <img src="https://images.unsplash.com/photo-1596728325488-58c87691e9af?w=400&q=80&fit=crop" alt="Hasil potong 5" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ────────────────────────────────────────── -->
+<section id="testimoni" class="bg-dark-900 py-24 px-5">
+  <div class="max-w-5xl mx-auto fade-up">
+    <div class="text-center mb-14">
+      <p class="text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-3">Kata Mereka</p>
+      <h2 class="font-display text-4xl md:text-5xl text-white mb-3">TESTIMONI</h2>
+      <p class="text-gray-400 max-w-md mx-auto text-sm">Kepercayaan pelanggan adalah prioritas utama kami.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Testi 1 -->
+      <div class="testi-card bg-dark-700 rounded-2xl p-6">
+        <div class="flex gap-1 mb-4">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+          "Potong di sini sudah berkali-kali, hasilnya selalu rapi dan sesuai request. Harganya murah banget untuk kualitas segini. Highly recommended buat warga Mijen!"
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-bold text-sm">BR</div>
+          <div>
+            <div class="text-white text-sm font-semibold">Budi R.</div>
+            <div class="text-gray-500 text-xs">Pelanggan Setia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testi 2 -->
+      <div class="testi-card bg-dark-700 rounded-2xl p-6">
+        <div class="flex gap-1 mb-4">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+          "Anak saya yang biasanya susah diajak cukur, di sini mau banget! Mas barbernya sabar dan ramah. Hasilnya juga bagus. Jadi langganan tetap keluarga kami."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-bold text-sm">SW</div>
+          <div>
+            <div class="text-white text-sm font-semibold">Sari W.</div>
+            <div class="text-gray-500 text-xs">Ibu Pelanggan</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testi 3 -->
+      <div class="testi-card bg-dark-700 rounded-2xl p-6">
+        <div class="flex gap-1 mb-4">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">
+          "Tempat yang nyaman, mas-masnya bisa model apapun. Saya minta fade cut dan hasilnya keren banget. Udah rekomendasiin ke teman-teman kantor semuanya."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold font-bold text-sm">DP</div>
+          <div>
+            <div class="text-white text-sm font-semibold">Dimas P.</div>
+            <div class="text-gray-500 text-xs">Pelanggan Baru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOCATION ────────────────────────────────────────────── -->
+<section id="lokasi" class="bg-dark-800 py-24 px-5">
+  <div class="max-w-5xl mx-auto fade-up">
+    <div class="text-center mb-14">
+      <p class="text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-3">Temukan Kami</p>
+      <h2 class="font-display text-4xl md:text-5xl text-white mb-3">LOKASI & JAM BUKA</h2>
+      <p class="text-gray-400 max-w-md mx-auto text-sm">Mudah dijangkau, parkir luas, dekat dari mana saja di Mijen.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <!-- Map -->
+      <div class="map-frame w-full h-72 md:h-96">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.9!2d110.37!3d-7.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMDEnMjAuMCJTIDExMMKwMjInMTIuMCJF!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+          width="100%" height="100%"
+          style="border:0; filter: grayscale(1) invert(1) brightness(0.85);"
+          allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Info -->
+      <div class="space-y-5">
+        <div class="bg-dark-700 rounded-2xl p-5 border border-dark-500">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-sm mb-1">Alamat</div>
+              <div class="text-gray-400 text-sm leading-relaxed">Jl. Polaman KM 3, Mijen,<br>Kota Semarang, Jawa Tengah</div>
+              <a href="https://maps.google.com/?q=Polaman+KM+3+Mijen+Semarang" target="_blank"
+                 class="text-gold text-xs mt-2 inline-flex items-center gap-1 hover:text-gold-light transition-colors">
+                Buka di Google Maps
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dark-700 rounded-2xl p-5 border border-dark-500">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-sm mb-1">Jam Operasional</div>
+              <div class="text-gray-400 text-sm">Senin – Minggu</div>
+              <div class="text-gold font-semibold mt-1">08.00 – 17.00 WIB</div>
+              <div class="inline-flex items-center gap-1.5 mt-2 bg-green-900/30 border border-green-700/30 rounded-full px-3 py-0.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-green-400 text-xs">Buka Setiap Hari</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dark-700 rounded-2xl p-5 border border-dark-500">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-sm mb-1">WhatsApp</div>
+              <a href="https://wa.me/6285878734412" target="_blank" class="text-gold text-sm font-medium hover:text-gold-light transition-colors">
+                0858-7873-4412
+              </a>
+              <div class="text-gray-500 text-xs mt-0.5">Chat langsung untuk booking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ────────────────────────────────────────────── -->
+<section class="cta-bg py-24 px-5 text-center relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(201,146,42,0.07), transparent);"></div>
+  <!-- Decorative lines -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-b from-gold/40 to-transparent"></div>
+  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-px h-16 bg-gradient-to-t from-gold/40 to-transparent"></div>
+
+  <div class="relative max-w-2xl mx-auto fade-up">
+    <p class="text-gold text-xs font-semibold tracking-[0.25em] uppercase mb-4">Siap Tampil Keren?</p>
+    <h2 class="font-display text-5xl md:text-6xl text-white mb-4 leading-tight">
+      BOOKING<br><span class="text-gold-gradient">SEKARANG</span>
+    </h2>
+    <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-10 max-w-md mx-auto">
+      Jangan tunda penampilan terbaik Anda. Hubungi kami via WhatsApp dan langsung datang ke Nanda Agung Barbershop.
+    </p>
+    <a href="https://wa.me/6285878734412?text=Halo%20Nanda%20Agung%20Barbershop%2C%20saya%20mau%20booking%20potong%20rambut" target="_blank"
+       class="btn-gold inline-flex items-center gap-3 px-10 py-4 rounded-full text-black font-bold text-base">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Chat WhatsApp — 0858-7873-4412
+    </a>
+    <p class="text-gray-600 text-xs mt-5">Buka setiap hari • 08.00 – 17.00 WIB • Jl. Polaman KM 3, Mijen, Semarang</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ──────────────────────────────────────────────── -->
+<footer class="bg-dark-900 border-t border-dark-500 py-10 px-5 text-center">
+  <div class="flex items-center justify-center gap-3 mb-3">
+    <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#C9922A,#E8B84B)">
+      <svg class="w-3.5 h-3.5 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M21 3L3 10.5V12l6 2 2 6h1.5L21 3z"/></svg>
+    </div>
+    <span class="font-display text-lg tracking-widest text-white">NANDA AGUNG BARBERSHOP</span>
+  </div>
+  <p class="text-gray-600 text-xs">Jl. Polaman KM 3, Mijen, Kota Semarang &nbsp;•&nbsp; 0858-7873-4412</p>
+
+  <!-- Social Media Buttons -->
+  <div class="flex items-center justify-center gap-3 mt-6 mb-4">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/nndagungg/" target="_blank" rel="noopener noreferrer"
+       class="social-btn group flex items-center gap-2 px-4 py-2.5 rounded-full border border-dark-500 bg-dark-700 hover:border-pink-500/60 hover:bg-pink-500/10 transition-all duration-300"
+       aria-label="Instagram">
+      <svg class="w-4 h-4 text-gray-400 group-hover:text-pink-400 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+      <span class="text-xs text-gray-400 group-hover:text-pink-400 font-medium transition-colors duration-300">Instagram</span>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@agung_chatbot" target="_blank" rel="noopener noreferrer"
+       class="social-btn group flex items-center gap-2 px-4 py-2.5 rounded-full border border-dark-500 bg-dark-700 hover:border-white/40 hover:bg-white/5 transition-all duration-300"
+       aria-label="TikTok">
+      <svg class="w-4 h-4 text-gray-400 group-hover:text-white transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.77a4.85 4.85 0 01-1.01-.08z"/>
+      </svg>
+      <span class="text-xs text-gray-400 group-hover:text-white font-medium transition-colors duration-300">TikTok</span>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/@agung_chatbot" target="_blank" rel="noopener noreferrer"
+       class="social-btn group flex items-center gap-2 px-4 py-2.5 rounded-full border border-dark-500 bg-dark-700 hover:border-red-500/60 hover:bg-red-500/10 transition-all duration-300"
+       aria-label="YouTube">
+      <svg class="w-4 h-4 text-gray-400 group-hover:text-red-500 transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+      <span class="text-xs text-gray-400 group-hover:text-red-500 font-medium transition-colors duration-300">YouTube</span>
+    </a>
+  </div>
+
+  <p class="text-gray-700 text-xs mt-3">© 2024 Nanda Agung Barbershop. All rights reserved.</p>
+</footer>
+
+<!-- ─── FLOATING WA ─────────────────────────────────────────── -->
+<a href="https://wa.me/6285878734412?text=Halo%20Nanda%20Agung%20Barbershop%2C%20saya%20mau%20tanya-tanya" target="_blank"
+   class="wa-float w-14 h-14 rounded-full flex items-center justify-center shadow-2xl"
+   style="background: linear-gradient(135deg, #25D366, #128C7E);"
+   aria-label="Chat WhatsApp">
+  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ─── SCRIPTS ──────────────────────────────────────────────── -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Hamburger toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  });
+
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
